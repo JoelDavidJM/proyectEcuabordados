@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecuabordados – Bordados Personalizados en Quito</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --verde: #5CBF2A;
+    --verde-oscuro: #3d8a1a;
+    --amarillo: #F0C419;
+    --azul: #0E1B4D;
+    --negro: #080808;
+    --blanco: #F5F2EC;
+    --gris-oscuro: #141414;
+    --gris-medio: #1E1E1E;
+    --gris-borde: rgba(255,255,255,0.08);
+    --dorado: #C9A84C;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--negro);
+    color: var(--blanco);
+    overflow-x: hidden;
+  }
+
+  /* ─── CURSOR personalizado ─── */
+  body { cursor: crosshair; }
+  a, button { cursor: pointer; }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--negro); }
+  ::-webkit-scrollbar-thumb { background: var(--verde); border-radius: 2px; }
+
+  /* ═══════════════════════════════
+     NAVBAR
+  ═══════════════════════════════ */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 999;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 3rem;
+    background: rgba(8,8,8,0.9);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(92,191,42,0.2);
+    transition: padding 0.3s;
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .logo-mark {
+    width: 36px; height: 36px;
+    background: var(--verde);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; color: #000;
+    letter-spacing: 0;
+    flex-shrink: 0;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 4px;
+    color: var(--blanco);
+  }
+  .logo-text span { color: var(--verde); }
+
+  .nav-links { display: flex; align-items: center; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(245,242,236,0.65);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.25s;
+  }
+  .nav-links a:hover { color: var(--blanco); }
+
+  .nav-wa {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--verde);
+    color: #000 !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 3px;
+    font-weight: 700 !important;
+    font-size: 0.78rem !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s !important;
+  }
+  .nav-wa:hover { background: var(--amarillo) !important; transform: translateY(-1px); }
+
+  /* ═══════════════════════════════
+     HERO
+  ═══════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5rem 3rem 5rem 5rem;
+    position: relative; z-index: 2;
+  }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--verde);
+    margin-bottom: 2rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 24px; height: 2px;
+    background: var(--verde);
+  }
+
+  .hero-h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 7vw, 7rem);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    margin-bottom: 2rem;
+  }
+  .hero-h1 .y { color: var(--amarillo); }
+  .hero-h1 .g { color: var(--verde); }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(245,242,236,0.6);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 4rem; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    padding: 1rem 2.2rem;
+    background: var(--verde);
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 0.88rem;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    border: 2px solid var(--verde);
+    transition: all 0.3s;
+    box-shadow: 0 0 30px rgba(92,191,42,0.3);
+  }
+  .btn-primary:hover {
+    background: transparent; color: var(--verde);
+    box-shadow: 0 0 50px rgba(92,191,42,0.4);
+  }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 0.7rem;
+    padding: 1rem 2rem;
+    background: transparent;
+    color: var(--blanco);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500; font-size: 0.88rem;
+    letter-spacing: 1.5px; text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    border: 1px solid rgba(245,242,236,0.2);
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--amarillo); color: var(--amarillo); }
+
+  .hero-stats {
+    display: flex; gap: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--gris-borde);
+  }
+  .stat-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem; color: var(--amarillo);
+    line-height: 1;
+  }
+  .stat-l {
+    font-size: 0.7rem; color: rgba(245,242,236,0.4);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* Hero right – imagen */
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: transform 8s ease;
+    transform: scale(1.05);
+  }
+  .hero:hover .hero-right img { transform: scale(1); }
+
+  .hero-right::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, var(--negro) 0%, transparent 40%),
+                linear-gradient(to top, var(--negro) 0%, transparent 40%);
+    z-index: 1;
+  }
+
+  /* Etiqueta flotante */
+  .hero-float-tag {
+    position: absolute; bottom: 2.5rem; right: 2rem; z-index: 3;
+    background: rgba(8,8,8,0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--gris-borde);
+    border-left: 3px solid var(--verde);
+    padding: 1rem 1.5rem;
+    border-radius: 0 8px 8px 0;
+  }
+  .hero-float-tag p { font-size: 0.75rem; color: rgba(245,242,236,0.5); letter-spacing: 1px; text-transform: uppercase; }
+  .hero-float-tag strong { font-family: 'Bebas Neue', sans-serif; font-size: 1.6rem; color: var(--verde); letter-spacing: 2px; }
+
+  /* ═══════════════════════════════
+     TICKER / BANDA DESLIZANTE
+  ═══════════════════════════════ */
+  .ticker-wrap {
+    background: var(--verde);
+    overflow: hidden;
+    padding: 0.9rem 0;
+    border-top: 2px solid var(--verde-oscuro);
+    border-bottom: 2px solid var(--verde-oscuro);
+  }
+  .ticker-inner {
+    display: flex;
+    white-space: nowrap;
+    animation: ticker 22s linear infinite;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 3px;
+    color: #000;
+    padding: 0 3rem;
+    display: inline-flex; align-items: center; gap: 1rem;
+  }
+  .ticker-dot { width: 6px; height: 6px; background: #000; border-radius: 50%; opacity: 0.4; }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ═══════════════════════════════
+     SECCIÓN BASE
+  ═══════════════════════════════ */
+  section { padding: 6rem 0; }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 2rem; }
+
+  .s-tag {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--verde);
+    display: flex; align-items: center; gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+  .s-tag::before { content: ''; width: 20px; height: 2px; background: var(--verde); }
+
+  .s-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 4vw, 3.8rem);
+    line-height: 1;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+  }
+  .s-title span { color: var(--amarillo); }
+  .s-desc { color: rgba(245,242,236,0.55); max-width: 520px; line-height: 1.8; font-size: 0.95rem; }
+
+  /* ═══════════════════════════════
+     CATÁLOGO
+  ═══════════════════════════════ */
+  #catalogo { background: #0d0d0d; }
+
+  .catalog-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .see-all {
+    font-size: 0.78rem; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(245,242,236,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+    border-bottom: 1px solid rgba(245,242,236,0.15);
+    padding-bottom: 2px;
+  }
+  .see-all:hover { color: var(--verde); border-color: var(--verde); }
+
+  .product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--gris-borde);
+    border: 1px solid var(--gris-borde);
+  }
+
+  .product-card {
+    background: var(--gris-oscuro);
+    position: relative; overflow: hidden;
+    cursor: pointer;
+    display: flex; flex-direction: column;
+  }
+
+  .product-img {
+    height: 260px;
+    overflow: hidden;
+    position: relative;
+  }
+  .product-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    filter: brightness(0.85);
+  }
+  .product-card:hover .product-img img { transform: scale(1.08); filter: brightness(1); }
+
+  .product-img-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13,13,13,0.9) 0%, transparent 60%);
+    transition: opacity 0.3s;
+  }
+
+  .p-badge {
+    position: absolute; top: 1rem; left: 1rem; z-index: 2;
+    background: var(--verde);
+    color: #000;
+    font-size: 0.62rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 0.25rem 0.7rem;
+    border-radius: 2px;
+  }
+
+  .product-body {
+    padding: 1.5rem;
+    flex: 1; display: flex; flex-direction: column;
+  }
+  .product-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem; letter-spacing: 2px;
+    margin-bottom: 0.4rem;
+  }
+  .product-desc {
+    font-size: 0.82rem; color: rgba(245,242,236,0.5); line-height: 1.6;
+    flex: 1;
+  }
+  .product-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 1.2rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--gris-borde);
+  }
+  .product-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem; color: var(--amarillo);
+    letter-spacing: 1px;
+  }
+  .product-link {
+    font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--verde); text-decoration: none;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.2s, color 0.2s;
+  }
+  .product-link:hover { gap: 0.8rem; color: var(--amarillo); }
+
+  /* ═══════════════════════════════
+     ABOUT / NOSOTROS (imagen + texto)
+  ═══════════════════════════════ */
+  #nosotros { background: var(--negro); overflow: hidden; }
+
+  .nosotros-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; min-height: 600px;
+    border: 1px solid var(--gris-borde);
+  }
+
+  .nosotros-img-col { position: relative; overflow: hidden; min-height: 500px; }
+  .nosotros-img-col img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: brightness(0.65) saturate(0.8);
+    transition: transform 6s ease;
+    transform: scale(1.03);
+  }
+  .nosotros-img-col:hover img { transform: scale(1); }
+  .nosotros-img-col::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, transparent 70%, var(--negro) 100%);
+  }
+
+  /* Años overlay */
+  .nosotros-years {
+    position: absolute; bottom: 2rem; left: 2rem; z-index: 2;
+    background: var(--verde);
+    color: #000; padding: 1.2rem 1.6rem; border-radius: 4px;
+  }
+  .nosotros-years .big { font-family: 'Bebas Neue', sans-serif; font-size: 3rem; line-height: 1; letter-spacing: 2px; }
+  .nosotros-years .small { font-size: 0.72rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+
+  .nosotros-text-col {
+    padding: 4rem;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--gris-oscuro);
+  }
+  .nosotros-text-col p {
+    color: rgba(245,242,236,0.6); line-height: 1.9; font-size: 0.95rem;
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+  }
+
+  .trust-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem;
+  }
+  .trust-item {
+    background: rgba(92,191,42,0.06);
+    border: 1px solid rgba(92,191,42,0.15);
+    border-radius: 6px; padding: 1.2rem;
+    transition: all 0.3s;
+  }
+  .trust-item:hover { background: rgba(92,191,42,0.12); border-color: var(--verde); }
+  .trust-n {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.4rem; color: var(--verde); line-height: 1;
+  }
+  .trust-l {
+    font-size: 0.7rem; color: rgba(245,242,236,0.4);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* ═══════════════════════════════
+     SERVICIOS
+  ═══════════════════════════════ */
+  #servicios { background: #0d0d0d; }
+
+  .services-header {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 3rem; align-items: end;
+    margin-bottom: 3rem;
+  }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  }
+
+  .service-card {
+    border: 1px solid var(--gris-borde);
+    border-radius: 8px; padding: 2rem;
+    background: var(--gris-medio);
+    position: relative; overflow: hidden;
+    transition: all 0.35s;
+    display: flex; flex-direction: column;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--verde), var(--amarillo));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .service-card:hover { border-color: rgba(92,191,42,0.3); transform: translateY(-4px); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .sv-icon {
+    width: 52px; height: 52px;
+    background: rgba(92,191,42,0.1);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1.5rem;
+    transition: background 0.3s;
+  }
+  .service-card:hover .sv-icon { background: rgba(92,191,42,0.2); }
+
+  .sv-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.15rem; letter-spacing: 2px;
+    margin-bottom: 0.6rem;
+  }
+  .sv-desc { font-size: 0.82rem; color: rgba(245,242,236,0.5); line-height: 1.65; flex: 1; margin-bottom: 1.2rem; }
+  .sv-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--amarillo); letter-spacing: 1px; line-height: 1;
+  }
+  .sv-price-note { font-size: 0.68rem; color: rgba(245,242,236,0.35); letter-spacing: 1px; margin-top: 2px; }
+
+  /* ═══════════════════════════════
+     GALERÍA (imagen real)
+  ═══════════════════════════════ */
+  #galeria { background: var(--negro); padding: 0; }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 2px;
+  }
+  .g-item {
+    overflow: hidden; position: relative;
+    background: var(--gris-oscuro);
+  }
+  .g-item:first-child { grid-row: span 2; }
+
+  .g-item img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease, filter 0.4s;
+    filter: brightness(0.7) saturate(0.9);
+  }
+  .g-item:hover img { transform: scale(1.08); filter: brightness(0.9) saturate(1.1); }
+
+  .g-label {
+    position: absolute; bottom: 1rem; left: 1rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem; letter-spacing: 3px; text-transform: uppercase;
+    color: rgba(245,242,236,0.7);
+    background: rgba(0,0,0,0.5); padding: 0.3rem 0.8rem; border-radius: 2px;
+  }
+
+  /* ═══════════════════════════════
+     PROCESO
+  ═══════════════════════════════ */
+  #proceso { background: #0a0a0a; }
+
+  .proceso-header { text-align: center; margin-bottom: 4rem; }
+  .proceso-header .s-tag { justify-content: center; }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute; top: 40px; left: 12%; right: 12%;
+    height: 1px;
+    background: linear-gradient(90deg,
+      var(--verde) 0%, var(--amarillo) 50%, var(--verde) 100%);
+    opacity: 0.4;
+    z-index: 0;
+  }
+
+  .step {
+    text-align: center; padding: 0 1rem;
+    position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 80px; height: 80px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    background: var(--gris-oscuro);
+    border: 2px solid rgba(92,191,42,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; color: var(--verde);
+    transition: all 0.35s;
+  }
+  .step:hover .step-circle {
+    background: var(--verde); color: #000;
+    border-color: var(--verde);
+    box-shadow: 0 0 40px rgba(92,191,42,0.5);
+  }
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem; letter-spacing: 2px; margin-bottom: 0.6rem;
+  }
+  .step-desc { font-size: 0.8rem; color: rgba(245,242,236,0.5); line-height: 1.65; }
+
+  /* ═══════════════════════════════
+     TESTIMONIOS
+  ═══════════════════════════════ */
+  #testimonios { background: var(--negro); }
+
+  .test-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 3rem;
+  }
+
+  .testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; }
+
+  .test-card {
+    background: var(--gris-oscuro);
+    border: 1px solid var(--gris-borde);
+    border-radius: 10px; padding: 2rem;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .test-card:hover { border-color: rgba(240,196,25,0.3); transform: translateY(-4px); }
+
+  .test-stars {
+    color: var(--amarillo); font-size: 1rem; letter-spacing: 2px; margin-bottom: 1rem;
+  }
+  .test-quote {
+    font-size: 0.88rem; color: rgba(245,242,236,0.7); line-height: 1.75;
+    font-style: italic; margin-bottom: 1.5rem;
+  }
+  .test-author {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .test-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    overflow: hidden; flex-shrink: 0;
+    background: var(--gris-medio);
+    border: 2px solid rgba(92,191,42,0.3);
+  }
+  .test-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .test-name { font-size: 0.82rem; font-weight: 700; margin-bottom: 2px; }
+  .test-role { font-size: 0.7rem; color: var(--verde); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ═══════════════════════════════
+     CTA FINAL
+  ═══════════════════════════════ */
+  #contacto {
+    position: relative; overflow: hidden;
+    padding: 8rem 2rem;
+  }
+  .cta-bg {
+    position: absolute; inset: 0; z-index: 0;
+  }
+  .cta-bg img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.25) saturate(0.5);
+  }
+  .cta-bg::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(8,8,8,0.8) 0%, rgba(14,27,77,0.6) 100%);
+  }
+  .cta-inner {
+    position: relative; z-index: 2;
+    text-align: center; max-width: 700px; margin: 0 auto;
+  }
+  .cta-h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 0.95; letter-spacing: 2px;
+    margin-bottom: 1.5rem;
+  }
+  .cta-h2 span { color: var(--verde); }
+  .cta-sub {
+    color: rgba(245,242,236,0.65); font-size: 1rem;
+    line-height: 1.8; max-width: 480px; margin: 0 auto 3rem;
+    font-weight: 300;
+  }
+
+  .btn-wa-xl {
+    display: inline-flex; align-items: center; gap: 1rem;
+    background: var(--verde);
+    color: #000;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem; letter-spacing: 3px; text-transform: uppercase;
+    padding: 1.3rem 3.5rem;
+    border-radius: 4px; text-decoration: none;
+    border: 2px solid var(--verde);
+    transition: all 0.3s;
+    box-shadow: 0 0 50px rgba(92,191,42,0.4);
+  }
+  .btn-wa-xl:hover {
+    background: transparent; color: var(--verde);
+    box-shadow: 0 0 80px rgba(92,191,42,0.5);
+    transform: translateY(-4px);
+  }
+
+  .cta-meta {
+    display: flex; justify-content: center; gap: 2.5rem;
+    margin-top: 3rem; flex-wrap: wrap;
+  }
+  .cta-meta-item {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; color: rgba(245,242,236,0.45);
+    letter-spacing: 1px;
+  }
+  .cta-meta-item span { color: var(--verde); font-size: 0.9rem; }
+
+  /* ═══════════════════════════════
+     FLOATING WA
+  ═══════════════════════════════ */
+  .float-wa {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 998;
+    width: 58px; height: 58px;
+    background: #25D366;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+    animation: waBounce 2.5s ease-in-out infinite;
+    transition: transform 0.3s;
+  }
+  .float-wa:hover { animation: none; transform: scale(1.15); }
+  @keyframes waBounce {
+    0%,100% { transform: translateY(0) scale(1); }
+    50%      { transform: translateY(-8px) scale(1.05); }
+  }
+
+  /* ═══════════════════════════════
+     FOOTER
+  ═══════════════════════════════ */
+  footer {
+    background: #050505;
+    border-top: 1px solid var(--gris-borde);
+    padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem; letter-spacing: 4px;
+    color: rgba(245,242,236,0.3);
+  }
+  .footer-logo span { color: var(--verde); }
+  footer a { color: var(--verde); text-decoration: none; font-size: 0.82rem; }
+  footer p { font-size: 0.75rem; color: rgba(245,242,236,0.2); }
+
+  /* ═══════════════════════════════
+     RESPONSIVE
+  ═══════════════════════════════ */
+  @media (max-width: 1024px) {
+    .product-grid { grid-template-columns: repeat(2,1fr); }
+    .services-grid { grid-template-columns: repeat(2,1fr); }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .g-item:first-child { grid-row: span 1; }
+    .steps { grid-template-columns: repeat(2,1fr); gap: 2rem; }
+    .steps::before { display: none; }
+    .services-header { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 5rem 1.5rem 3rem; }
+    .nosotros-inner { grid-template-columns: 1fr; }
+    .nosotros-img-col { min-height: 300px; }
+    .nosotros-text-col { padding: 2rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .product-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    footer { flex-direction: column; padding: 1.5rem; }
+    .test-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  }
+  @media (max-width: 500px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; }
+    .trust-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">EB</div>
+    <div class="logo-text">ECUA<span>BORDADOS</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#galeria">Galería</a></li>
+    <li><a href="https://wa.me/593991663535" class="nav-wa" target="_blank">💬 WhatsApp</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Quito, Ecuador · Desde 2010</div>
+    <h1 class="hero-h1">
+      <span class="g">BORDADOS</span><br>
+      <span class="y">PERSONALI</span><br>ZADOS
+    </h1>
+    <p class="hero-sub">
+      Camisetas, uniformes, gorras y parches bordados con hilos de alta resistencia. Cualquier diseño, cualquier cantidad. Enviamos a todo el Ecuador.
+    </p>
+    <div class="hero-btns">
+      <a href="https://wa.me/593991663535?text=Hola!%20Quisiera%20cotizar%20bordados%20personalizados" class="btn-primary" target="_blank">
+        💬 Pedir Cotización
+      </a>
+      <a href="#catalogo" class="btn-ghost">Ver Catálogo</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-n">15+</div>
+        <div class="stat-l">Años de experiencia</div>
+      </div>
+      <div>
+        <div class="stat-n">5K+</div>
+        <div class="stat-l">Clientes satisfechos</div>
+      </div>
+      <div>
+        <div class="stat-n">50K+</div>
+        <div class="stat-l">Prendas bordadas</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=900&auto=format&fit=crop&q=80" alt="Bordado profesional en taller">
+    <div class="hero-float-tag">
+      <p>Calificación Google</p>
+      <strong>4.9 ⭐</strong>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Camisetas Bordadas <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Gorras Personalizadas <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Uniformes Corporativos <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Parches & Escudos <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Bordado 3D Puff <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Entrega Express 48h <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Envíos a Todo Ecuador <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Camisetas Bordadas <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Gorras Personalizadas <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Uniformes Corporativos <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Parches & Escudos <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Bordado 3D Puff <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Entrega Express 48h <span class="ticker-dot"></span></span>
+    <span class="ticker-item">Envíos a Todo Ecuador <span class="ticker-dot"></span></span>
+  </div>
+</div>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="container">
+    <div class="catalog-header">
+      <div>
+        <div class="s-tag">Nuestros Productos</div>
+        <h2 class="s-title">Catálogo de <span>Bordados</span></h2>
+      </div>
+      <a href="https://wa.me/593991663535" class="see-all" target="_blank">Ver todos los productos →</a>
+    </div>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&auto=format&fit=crop&q=80" alt="Camisetas bordadas">
+          <div class="product-img-overlay"></div>
+          <span class="p-badge">Popular</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Camisetas Bordadas</div>
+          <div class="product-desc">Bordado en polo, deportiva o casual. Logo o diseño personalizado en pecho, manga o espalda.</div>
+          <div class="product-footer">
+            <div class="product-price">Desde $8</div>
+            <a href="https://wa.me/593991663535" class="product-link" target="_blank">Pedir <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=600&auto=format&fit=crop&q=80" alt="Gorras bordadas">
+          <div class="product-img-overlay"></div>
+          <span class="p-badge">Top Venta</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Gorras Bordadas</div>
+          <div class="product-desc">Gorras con logo corporativo, de equipo o diseño personalizado. Mínimo 12 unidades.</div>
+          <div class="product-footer">
+            <div class="product-price">Desde $6</div>
+            <a href="https://wa.me/593991663535" class="product-link" target="_blank">Pedir <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&auto=format&fit=crop&q=80" alt="Parches bordados">
+          <div class="product-img-overlay"></div>
+          <span class="p-badge">Nuevo</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Parches & Escudos</div>
+          <div class="product-desc">Parches con termoadhesivo o cosido. Escudos de clubes, instituciones y empresas.</div>
+          <div class="product-footer">
+            <div class="product-price">Desde $2</div>
+            <a href="https://wa.me/593991663535" class="product-link" target="_blank">Pedir <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?w=600&auto=format&fit=crop&q=80" alt="Uniformes corporativos">
+          <div class="product-img-overlay"></div>
+          <span class="p-badge">Empresa</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Uniformes Corporativos</div>
+          <div class="product-desc">Logo bordado en uniformes de trabajo, overoles, chalecos y ropa industrial.</div>
+          <div class="product-footer">
+            <div class="product-price">Desde $5</div>
+            <a href="https://wa.me/593991663535" class="product-link" target="_blank">Pedir <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=600&auto=format&fit=crop&q=80" alt="Uniformes deportivos">
+          <div class="product-img-overlay"></div>
+          <span class="p-badge">Deporte</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Uniformes Deportivos</div>
+          <div class="product-desc">Equipos de fútbol, básquet, vóley. Nombre, número y escudo bordado en tela sublimada.</div>
+          <div class="product-footer">
+            <div class="product-price">Desde $7</div>
+            <a href="https://wa.me/593991663535" class="product-link" target="_blank">Pedir <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img">
+          <img src="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=600&auto=format&fit=crop&q=80" alt="Regalos bordados">
+          <div class="product-img-overlay"></div>
+          <span class="p-badge">Personalizado</span>
+        </div>
+        <div class="product-body">
+          <div class="product-name">Regalos Bordados</div>
+          <div class="product-desc">Toallas, cobijas, mochilas con mensajes o nombres bordados. Ideal para regalos corporativos.</div>
+          <div class="product-footer">
+            <div class="product-price">Consultar</div>
+            <a href="https://wa.me/593991663535" class="product-link" target="_blank">Pedir <span>→</span></a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- NOSOTROS -->
+<section id="nosotros">
+  <div class="container">
+    <div class="nosotros-inner">
+      <div class="nosotros-img-col">
+        <img src="https://images.unsplash.com/photo-1617042375876-a13e36732a04?w=800&auto=format&fit=crop&q=80" alt="Taller de bordados Ecuabordados Quito">
+        <div class="nosotros-years">
+          <div class="big">15+</div>
+          <div class="small">Años de excelencia</div>
+        </div>
+      </div>
+      <div class="nosotros-text-col">
+        <div class="s-tag">Por qué elegirnos</div>
+        <h2 class="s-title">Taller propio<br>en <span>Quito</span></h2>
+        <p>Somos una empresa familiar ecuatoriana con taller propio en Quito. Usamos maquinaria de última generación y los mejores hilos del mercado para garantizar resultados que superan las expectativas.</p>
+        <p>Trabajamos con empresas, instituciones, clubes deportivos y emprendedores. Contamos con más de 500 diseños disponibles y digitalizamos cualquier logo sin costo adicional.</p>
+        <div class="trust-grid">
+          <div class="trust-item">
+            <div class="trust-n">5K+</div>
+            <div class="trust-l">Clientes satisfechos</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-n">50K+</div>
+            <div class="trust-l">Prendas bordadas</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-n">4.9⭐</div>
+            <div class="trust-l">Rating Google</div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-n">24h</div>
+            <div class="trust-l">Tiempo de respuesta</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICIOS -->
+<section id="servicios">
+  <div class="container">
+    <div class="services-header">
+      <div>
+        <div class="s-tag">Tipos de Servicio</div>
+        <h2 class="s-title">¿Qué tipo de<br><span>bordado</span> necesitas?</h2>
+      </div>
+      <p class="s-desc">Ofrecemos distintas técnicas de bordado para cada necesidad, presupuesto y tipo de prenda.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="sv-icon">🧵</div>
+        <div class="sv-name">Bordado Plano</div>
+        <div class="sv-desc">Técnica clásica de alta densidad. Ideal para logos, textos y diseños sencillos con colores sólidos. Acabado profesional y duradero.</div>
+        <div class="sv-price">Desde $5</div>
+        <div class="sv-price-note">por unidad (mín. 10 piezas)</div>
+      </div>
+      <div class="service-card">
+        <div class="sv-icon">🎨</div>
+        <div class="sv-name">Bordado 3D / Puff</div>
+        <div class="sv-desc">Efecto volumétrico que da relieve al diseño. Muy popular en gorras y camisetas premium. Impacto visual superior.</div>
+        <div class="sv-price">Desde $8</div>
+        <div class="sv-price-note">por unidad (mín. 10 piezas)</div>
+      </div>
+      <div class="service-card">
+        <div class="sv-icon">✨</div>
+        <div class="sv-name">Bordado con Lentejuelas</div>
+        <div class="sv-desc">Hilo metálico y lentejuelas para diseños brillantes y elegantes. Ideal para uniformes de baile y eventos especiales.</div>
+        <div class="sv-price">Desde $12</div>
+        <div class="sv-price-note">por unidad (mín. 10 piezas)</div>
+      </div>
+      <div class="service-card">
+        <div class="sv-icon">🏭</div>
+        <div class="sv-name">Producción al por Mayor</div>
+        <div class="sv-desc">Descuentos especiales para pedidos de 100+ unidades. Cotización personalizada para empresas, clubes e instituciones.</div>
+        <div class="sv-price">-30%</div>
+        <div class="sv-price-note">descuento mayoreo</div>
+      </div>
+      <div class="service-card">
+        <div class="sv-icon">🚀</div>
+        <div class="sv-name">Entrega Express</div>
+        <div class="sv-desc">¿Necesitas tu pedido urgente? Producción en 48 horas. Envíos a todo el Ecuador por Servientrega.</div>
+        <div class="sv-price">48h</div>
+        <div class="sv-price-note">entrega rápida disponible</div>
+      </div>
+      <div class="service-card">
+        <div class="sv-icon">🖥️</div>
+        <div class="sv-name">Diseño Incluido</div>
+        <div class="sv-desc">Nuestro equipo digitaliza tu logo o crea el diseño desde cero sin costo adicional en pedidos mayores a 20 unidades.</div>
+        <div class="sv-price">Gratis</div>
+        <div class="sv-price-note">con tu pedido</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria" style="padding: 6rem 0 0;">
+  <div class="container" style="margin-bottom: 2rem;">
+    <div class="s-tag">Galería</div>
+    <h2 class="s-title">Nuestro <span>Trabajo</span></h2>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1556905055-8f358a7a47b2?w=900&auto=format&fit=crop&q=80" alt="Camiseta con bordado profesional">
+      <span class="g-label">Camisetas</span>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=80" alt="Gorras con logo bordado">
+      <span class="g-label">Gorras</span>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&auto=format&fit=crop&q=80" alt="Uniformes corporativos">
+      <span class="g-label">Uniformes</span>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500&auto=format&fit=crop&q=80" alt="Parches bordados personalizados">
+      <span class="g-label">Parches</span>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=80" alt="Ropa deportiva bordada">
+      <span class="g-label">Deportivo</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso">
+  <div class="container">
+    <div class="proceso-header">
+      <div class="s-tag" style="justify-content:center;">Cómo Funciona</div>
+      <h2 class="s-title">Tu pedido en <span>4 pasos</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <div class="step-title">Contáctanos</div>
+        <div class="step-desc">Escríbenos por WhatsApp con tu idea o diseño. Te respondemos en menos de 1 hora.</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <div class="step-title">Cotización</div>
+        <div class="step-desc">Te enviamos precio, tiempo de entrega y muestra digital del bordado sin costo.</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <div class="step-title">Producción</div>
+        <div class="step-desc">Aprobado el diseño, iniciamos la producción con control de calidad en cada pieza.</div>
+      </div>
+      <div class="step">
+        <div class="step-circle">4</div>
+        <div class="step-title">Entrega</div>
+        <div class="step-desc">Retiro en Quito o envío a todo Ecuador. Pago contra entrega disponible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIOS -->
+<section id="testimonios">
+  <div class="container">
+    <div class="test-header">
+      <div>
+        <div class="s-tag">Opiniones</div>
+        <h2 class="s-title">Lo que dicen<br>nuestros <span>clientes</span></h2>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Bebas Neue',sans-serif; font-size:3rem; color:var(--amarillo); line-height:1">4.9</div>
+        <div style="font-size:0.7rem; color:rgba(245,242,236,0.4); letter-spacing:2px; text-transform:uppercase">Rating Google</div>
+      </div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"Excelente trabajo. Mandé a bordar 200 uniformes para mi empresa y quedaron perfectos. Los colores son muy vivos y el acabado es de primera."</div>
+        <div class="test-author">
+          <div class="test-avatar">
+            <img src="https://i.pravatar.cc/80?img=12" alt="Carlos M.">
+          </div>
+          <div>
+            <div class="test-name">Carlos M.</div>
+            <div class="test-role">Gerente de Empresa</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"Pedí gorras para mi equipo de fútbol y superaron mis expectativas. Precio justo, entrega puntual y el logo quedó impecable."</div>
+        <div class="test-author">
+          <div class="test-avatar">
+            <img src="https://i.pravatar.cc/80?img=33" alt="Diego P.">
+          </div>
+          <div>
+            <div class="test-name">Diego P.</div>
+            <div class="test-role">Club Deportivo</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card">
+        <div class="test-stars">★★★★★</div>
+        <div class="test-quote">"Los mejores de Quito sin duda. Ya llevo 3 años comprando aquí para mi tienda de ropa. Siempre confiables, rápidos y de calidad."</div>
+        <div class="test-author">
+          <div class="test-avatar">
+            <img src="https://i.pravatar.cc/80?img=47" alt="Mariana L.">
+          </div>
+          <div>
+            <div class="test-name">Mariana L.</div>
+            <div class="test-role">Emprendedora</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="contacto">
+  <div class="cta-bg">
+    <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=1400&auto=format&fit=crop&q=80" alt="Bordados profesionales">
+  </div>
+  <div class="cta-inner">
+    <div class="s-tag" style="justify-content:center; margin-bottom:1.5rem;">¿Listo para empezar?</div>
+    <h2 class="cta-h2">Haz tu pedido<br><span>ahora mismo</span></h2>
+    <p class="cta-sub">Cotización gratis, sin compromiso y respuesta en menos de 1 hora. ¡Lleva tu marca al siguiente nivel!</p>
+    <a href="https://wa.me/593991663535?text=Hola!%20Quisiera%20cotizar%20bordados%20personalizados" class="btn-wa-xl" target="_blank">
+      💬 &nbsp;Contactar por WhatsApp
+    </a>
+    <div class="cta-meta">
+      <div class="cta-meta-item"><span>📍</span> Taller en Quito</div>
+      <div class="cta-meta-item"><span>📦</span> Envíos a todo Ecuador</div>
+      <div class="cta-meta-item"><span>⏱️</span> Respuesta en &lt;1 hora</div>
+      <div class="cta-meta-item"><span>📞</span> 099 063-9705</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">ECUA<span>BORDADOS</span> · Quito, Ecuador</div>
+  <div><a href="https://wa.me/593991663535">099 063-9705</a> &nbsp;·&nbsp; <a href="https://wa.me/593991663535">0991-663-535</a></div>
+  <p>© 2025 Ecuabordados · Bordados personalizados desde 2010</p>
+</footer>
+
+<!-- FLOATING WA -->
+<a href="https://wa.me/593991663535?text=Hola!%20Quisiera%20información%20sobre%20bordados" class="float-wa" target="_blank" title="Chatear por WhatsApp">💬</a>
+
+</body>
+</html>
